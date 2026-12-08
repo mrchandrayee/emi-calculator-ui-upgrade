@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive EMI calculator UI with basic and premium loan calculators.">
+<title>EMI Calculator UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>EMI CALCULATOR<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+  <section class="calculators">
+    <article class="emi-card basic-card" data-calculator="basic">
+      <div class="card-heading"><span class="app-icon">▦</span><div><small>BASIC</small><h2>EMI Calculator</h2></div></div>
+      <label class="field-label" for="basic-amount">Loan Amount</label>
+      <div class="input-field"><span>₹</span><input id="basic-amount" class="amount-input" type="number" min="50000" max="5000000" step="1000" value="2535000"></div>
+      <div class="range-wrap"><input class="loan-range" aria-label="Basic loan amount" type="range" min="50000" max="5000000" step="1000" value="2535000"><div class="range-labels"><span>₹50K</span><span>₹50L</span></div></div>
+      <div class="basic-selects">
+        <label><span class="field-label">Interest Rate</span><select class="rate-select"><option value="7.5">7.5%</option><option value="8.5">8.5%</option><option value="9.5" selected>9.5%</option><option value="10.5">10.5%</option><option value="11.5">11.5%</option><option value="12.5">12.5%</option><option value="14">14%</option></select></label>
+        <label><span class="field-label">Loan Tenure</span><select class="tenure-select"><option value="6">6 Months</option><option value="12" selected>1 Year</option><option value="24">2 Years</option><option value="36">3 Years</option><option value="60">5 Years</option><option value="120">10 Years</option></select></label>
+      </div>
+      <section class="basic-result">
+        <span class="result-caption">Your Monthly EMI</span><strong class="monthly-emi">₹2,22,278</strong>
+        <div class="result-row"><span>Interest Rate</span><b class="summary-rate">9.5%</b></div>
+        <div class="result-row"><span>Total Amount of Loan</span><b class="total-payable">₹26,67,332</b></div>
+      </section>
+    </article>
+
+    <article class="emi-card premium-card" data-calculator="premium">
+      <div class="card-heading"><span class="app-icon">▦</span><div><small>PREMIUM</small><h2>EMI Calculator</h2></div></div>
+      <label class="field-label" for="premium-amount">Loan Amount</label>
+      <div class="input-field"><span>₹</span><input id="premium-amount" class="amount-input" type="number" min="50000" max="5000000" step="1000" value="1300000"></div>
+      <div class="range-wrap premium-range-wrap"><input class="loan-range" aria-label="Premium loan amount" type="range" min="50000" max="5000000" step="1000" value="1300000"><div class="range-labels"><span>₹50K</span><span>₹50L</span></div></div>
+      <label class="field-label" for="premium-rate">Interest Rate</label>
+      <select id="premium-rate" class="rate-select full-select"><option value="6.5">6.5%</option><option value="7.5">7.5%</option><option value="8.5" selected>8.5%</option><option value="9.5">9.5%</option><option value="10.5">10.5%</option><option value="11.5">11.5%</option><option value="12.5">12.5%</option><option value="14">14%</option></select>
+      <div class="field-label tenure-title">Loan Tenure</div>
+      <div class="tenure-pills" role="group" aria-label="Choose loan tenure">
+        <button type="button" data-months="6">6M</button><button type="button" data-months="12">12M</button><button type="button" data-months="24" class="active">24M</button><button type="button" data-months="36">36M</button>
+      </div>
+      <label class="custom-tenure-label">Select Other <select class="custom-tenure"><option value="">Choose tenure</option><option value="48">48 Months</option><option value="60">5 Years</option><option value="84">7 Years</option><option value="120">10 Years</option><option value="180">15 Years</option><option value="240">20 Years</option></select></label>
+      <section class="premium-result">
+        <span class="result-caption">Your Monthly EMI</span><strong class="monthly-emi">₹59,092</strong>
+        <div class="result-grid">
+          <div><span>Principal Amount</span><b class="principal-amount">₹13,00,000</b></div>
+          <div><span>Interest Amount</span><b class="interest-amount">₹1,18,217</b></div>
+          <div><span>Total Amount</span><b class="total-payable">₹14,18,217</b></div>
+          <div><span>Total Interest</span><b class="interest-amount">₹1,18,217</b></div>
+        </div>
+      </section>
+    </article>
+  </section>
+
+  <section class="code-preview" aria-label="HTML CSS and JavaScript code preview">
+    <div class="code-column">
+      <div class="code-window"><div class="window-bar"><i></i><i></i><i></i><span>HTML</span></div><pre><code>&lt;section class="emi-card premium-emi"&gt;
+  &lt;div class="input-field"&gt;
+    &lt;span&gt;₹&lt;/span&gt;
+    &lt;input type="number" class="loan-input"&gt;
+  &lt;/div&gt;
+  &lt;div class="premium-slider"&gt;
+    &lt;div class="slider-track"&gt;
+      &lt;div class="slider-fill"&gt;&lt;/div&gt;
+      &lt;div class="slider-thumb"&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="tenure-pills"&gt;
+    &lt;button data-months="6"&gt;6M&lt;/button&gt;
+    &lt;button data-months="12"&gt;12M&lt;/button&gt;
+    &lt;button data-months="24"&gt;24M&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="emi-result"&gt;...&lt;/div&gt;
+&lt;/section&gt;</code></pre></div>
+      <div class="code-window js-window"><div class="window-bar"><i></i><i></i><i></i><span>JavaScript</span></div><pre><code>const r = rate / 1200;
+const n = tenureMonths;
+const emi = r === 0
+  ? principal / n
+  : principal * r * Math.pow(1+r,n)
+    / (Math.pow(1+r,n)-1);
+const total = emi * n;
+const interest = total - principal;</code></pre></div>
+    </div>
+    <div class="code-window css-window"><div class="window-bar"><i></i><i></i><i></i><span>CSS</span></div><pre><code>.input-field {
+  border: 1px solid #dfe3ed;
+  background: #fff;
+}
+.premium-slider .slider-fill {
+  position: absolute;
+  width: 18%;
+  background: linear-gradient(90deg,
+    #6947ef, #527af4);
+}
+.premium-slider .slider-thumb {
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border: 5px solid #fff;
+  border-radius: 50%;
+  background: #6748ed;
+}
+.premium-result {
+  background: linear-gradient(135deg,
+    #5d43e5, #4775f1);
+  box-shadow: 0 18px 32px
+    rgba(77, 65, 205, .25);
+}</code></pre></div>
+  </section>
+  <p class="hint">CHANGE THE LOAN AMOUNT, INTEREST RATE AND TENURE TO CALCULATE EMI</p>
+  <footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
